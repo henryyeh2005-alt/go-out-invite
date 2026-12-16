@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登記出去玩日期｜出去玩邀請函</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fce7f3 100%);
+      min-height: 100vh;
+    }
+    .tag-btn.active {
+      background-color: #f43f5e;
+      color: white;
+      border-color: #f43f5e;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4">
+  <main class="bg-white/95 backdrop-blur rounded-3xl shadow-xl p-6 sm:p-8 max-w-md w-full border border-pink-100 space-y-5">
+    <div class="flex items-center justify-between text-xs text-gray-400">
+      <a href="index.html" class="hover:text-rose-500 transition">← 回邀請頁</a>
+      <span>步驟 2 / 3：登記日期</span>
+    </div>
+
+    <div class="text-center">
+      <div class="text-5xl mb-2">📅✨</div>
+      <h1 class="text-2xl font-black text-gray-800">哪時候要跟我出去玩？</h1>
+      <p class="text-gray-500 text-sm mt-1">填好日期與想法後，前往通知頁傳送給我的 Gmail。</p>
+    </div>
+
+    <form id="schedule-form" class="space-y-4 text-left">
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-1">你的名字 / 暱稱</label>
+        <input
+          type="text"
+          id="input-name"
+          placeholder="例如：小美"
+          class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-1">哪一天出去玩？ <span class="text-rose-500">*</span></label>
+        <input
+          type="date"
+          id="input-date"
+          required
+          class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"
+        />
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-1">偏好的時段</label>
+        <select
+          id="input-time"
+          class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"
+        >
+          <option value="整天都可以 ☀️">整天都可以 ☀️</option>
+          <option value="中午開始（午餐＋下午）🍝">中午開始（午餐＋下午）🍝</option>
+          <option value="下午茶時段 ☕">下午茶時段 ☕</option>
+          <option value="晚上吃飯＋逛逛 🌙">晚上吃飯＋逛逛 🌙</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-2">想做什麼？（可複選）</label>
+        <div class="flex flex-wrap gap-2" id="activity-tags">
+          <button type="button" onclick="toggleTag(this)" class="tag-btn text-sm px-3 py-1.5 rounded-full border border-gray-300 text-gray-600 transition">🍜 吃美食</button>
+          <button type="button" onclick="toggleTag(this)" class="tag-btn text-sm px-3 py-1.5 rounded-full border border-gray-300 text-gray-600 transition">🎬 看電影</button>
+          <button type="button" onclick="toggleTag(this)" class="tag-btn text-sm px-3 py-1.5 rounded-full border border-gray-300 text-gray-600 transition">☕ 喝咖啡</button>
+          <button type="button" onclick="toggleTag(this)" class="tag-btn text-sm px-3 py-1.5 rounded-full border border-gray-300 text-gray-600 transition">🛍️ 逛街</button>
+          <button type="button" onclick="toggleTag(this)" class="tag-btn text-sm px-3 py-1.5 rounded-full border border-gray-300 text-gray-600 transition">🏞️ 踏青看風景</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-gray-700 mb-1">備註或想去的地點</label>
+        <input
+          type="text"
+          id="input-note"
+          placeholder="有想吃的或想去的嗎？"
+          class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-2xl shadow-lg shadow-rose-200 transition text-lg cursor-pointer"
+      >
+        決定好了，前往傳送通知 →
+      </button>
+    </form>
+  </main>
+
+  <script>
+    const dateInput = document.getElementById("input-date");
+    const today = new Date().toISOString().split("T")[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    function toggleTag(btn) {
+      btn.classList.toggle("active");
+    }
+
+    document.getElementById("schedule-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("input-name").value.trim() || "神秘嘉賓";
+      const date = document.getElementById("input-date").value;
+      const time = document.getElementById("input-time").value;
+      const note = document.getElementById("input-note").value.trim() || "無特別備註";
+      const selectedTags = Array.from(document.querySelectorAll("#activity-tags .tag-btn.active"))
+        .map(btn => btn.textContent.trim());
+      const activities = selectedTags.length > 0 ? selectedTags.join("、") : "都可以，看你安排！";
+
+      const planData = { name, date, time, activities, note };
+      localStorage.setItem("goOutPlan", JSON.stringify(planData));
+      window.location.href = "notify.html";
+    });
+  </script>
+</body>
+</html>
